@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f4f6">
+<title>VISIONARY | Experiencia de Rutina Facial</title>
+<style>
+:root{--ink:#17243b;--rose:#a64f7c;--silver:#d8d5dc;--paper:#fbf9fb;--gold:#b89a58}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff,#f2edf2);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+main{max-width:760px;margin:auto;padding:26px 18px 44px}
+header{text-align:center;padding:22px 12px 18px}
+.mark{color:var(--gold);font-size:34px;line-height:1}
+.brand{letter-spacing:.34em;font-size:17px;margin:9px 0 22px;font-weight:600}
+h1{font-size:clamp(30px,7vw,48px);line-height:1.02;margin:0 auto 12px;max-width:600px;letter-spacing:.02em}
+.sub{font-family:Georgia,serif;font-style:italic;color:var(--rose);font-size:21px;margin:12px 0}
+.intro{font-size:15px;line-height:1.55;max-width:520px;margin:0 auto;color:#536075}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--silver),transparent);margin:22px 0}
+.prompt{text-align:center;font-weight:700;font-size:17px;margin:22px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.tile{border:1px solid #e5dfe5;background:#fff;border-radius:18px;padding:18px 12px;min-height:138px;text-align:center;cursor:pointer;box-shadow:0 7px 22px #30203a0d;transition:.18s}
+.tile:active,.tile:hover{transform:translateY(-2px);border-color:#c18aaa}
+.emoji{font-size:36px;display:block;margin-bottom:9px}
+.tile strong{display:block;font-size:15px}
+.tile small{display:block;color:#778094;margin-top:5px;font-size:12px}
+#signup{display:none;margin-top:22px;background:#fff;border:1px solid #e5dfe5;border-radius:18px;padding:20px;box-shadow:0 8px 24px #30203a0d}
+#signup h2{font-size:21px;margin:0 0 8px}
+#chosen{color:var(--rose);font-weight:700;margin:0 0 15px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+input{width:100%;padding:13px;border:1px solid #d9d4dc;border-radius:10px;font-size:16px;background:#fff}
+.cta{display:block;width:100%;border:0;border-radius:30px;background:var(--ink);color:white;font-size:16px;font-weight:700;padding:15px;margin-top:17px;cursor:pointer}
+.note{text-align:center;color:#687286;font-size:12px;line-height:1.5;margin:14px 0 0}
+footer{text-align:center;margin-top:27px;font-size:12px;letter-spacing:.16em;color:#7b7180}
+@media(min-width:560px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tile{min-height:150px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="mark">◇</div>
+  <div class="brand">VISIONARY</div>
+  <h1>REGALATE UN MOMENTO PARA VOS</h1>
+  <div class="sub">Tu piel también merece atención</div>
+  <p class="intro">Estamos preparando una experiencia especial de cuidado facial. Elegí el detalle que más te representa y descubrí cómo participar.</p>
+</header>
+<div class="rule"></div>
+<p class="prompt">✨ ¿Qué te gustaría descubrir?</p>
+<section class="grid" aria-label="Elegí una experiencia">
+  <button class="tile" type="button" data-choice="Limpieza facial"><span class="emoji">🫧</span><strong>Limpieza</strong><small>Un nuevo comienzo</small></button>
+  <button class="tile" type="button" data-choice="Hidratación"><span class="emoji">💧</span><strong>Hidratación</strong><small>Piel fresca y luminosa</small></button>
+  <button class="tile" type="button" data-choice="Cuidado diario"><span class="emoji">🌸</span><strong>Cuidado diario</strong><small>Pequeños hábitos</small></button>
+  <button class="tile" type="button" data-choice="Experiencia de spa"><span class="emoji">🧖‍♀️</span><strong>Momento spa</strong><small>Un mimo para vos</small></button>
+</section>
+<section id="signup">
+  <h2>¡Qué lindo que quieras participar!</h2>
+  <p id="chosen">Elegiste: Experiencia de spa</p>
+  <p class="intro" style="margin:0;text-align:left">Dejanos tu nombre y abriremos WhatsApp para completar tu inscripción.</p>
+  <form id="register">
+    <label for="name">Tu nombre</label>
+    <input id="name" name="name" autocomplete="name" required placeholder="Escribí tu nombre">
+    <label for="phone">Tu WhatsApp (opcional)</label>
+    <input id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="Tu número de contacto">
+    <button class="cta" type="submit">QUIERO PARTICIPAR</button>
+  </form>
+  <p class="note">La inscripción se envía directamente por WhatsApp a Cristian.</p>
+</section>
+<div class="rule"></div>
+<p class="intro" style="text-align:center"><strong>Salón Comunitario Barrio Pichi Nahuel</strong><br>América y Pasaje de los Inmigrantes · Cipolletti<br><br>Fecha y horario: próximamente</p>
+<footer>TU MOMENTO · TU PIEL · TU MEJOR VERSIÓN</footer>
+</main>
+<script>
+let choice = "Experiencia de spa";
+document.querySelectorAll(".tile").forEach(btn => btn.addEventListener("click", () => {
+  choice = btn.dataset.choice;
+  document.getElementById("chosen").textContent = "Elegiste: " + choice;
+  document.getElementById("signup").style.display = "block";
+  document.getElementById("signup").scrollIntoView({behavior:"smooth",block:"center"});
+}));
+document.getElementById("register").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const msg = `Hola Cristian, quiero participar del taller de rutina facial VISIONARY.%0A%0ANombre: ${encodeURIComponent(name)}%0AWhatsApp: ${encodeURIComponent(phone || "No indicado")}%0AMe interesa: ${encodeURIComponent(choice)}`;
+  window.location.href = "https://wa.me/5492995053620?text=" + msg;
+});
+</script>
+</body>
+</html>
