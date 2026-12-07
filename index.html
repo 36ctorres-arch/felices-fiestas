@@ -1,88 +1,260 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f4f6">
-<title>VISIONARY | Experiencia de Rutina Facial</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#990d19">
+<title>Navidad VISIONARY | Tu sorpresa</title>
+<meta name="description" content="Descubrí tu sorpresa navideña VISIONARY y obtené un descuento especial en productos OMNILIFE.">
+
 <style>
-:root{--ink:#17243b;--rose:#a64f7c;--silver:#d8d5dc;--paper:#fbf9fb;--gold:#b89a58}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff,#f2edf2);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-main{max-width:760px;margin:auto;padding:26px 18px 44px}
-header{text-align:center;padding:22px 12px 18px}
-.mark{color:var(--gold);font-size:34px;line-height:1}
-.brand{letter-spacing:.34em;font-size:17px;margin:9px 0 22px;font-weight:600}
-h1{font-size:clamp(30px,7vw,48px);line-height:1.02;margin:0 auto 12px;max-width:600px;letter-spacing:.02em}
-.sub{font-family:Georgia,serif;font-style:italic;color:var(--rose);font-size:21px;margin:12px 0}
-.intro{font-size:15px;line-height:1.55;max-width:520px;margin:0 auto;color:#536075}
-.rule{height:1px;background:linear-gradient(90deg,transparent,var(--silver),transparent);margin:22px 0}
-.prompt{text-align:center;font-weight:700;font-size:17px;margin:22px 0 14px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.tile{border:1px solid #e5dfe5;background:#fff;border-radius:18px;padding:18px 12px;min-height:138px;text-align:center;cursor:pointer;box-shadow:0 7px 22px #30203a0d;transition:.18s}
-.tile:active,.tile:hover{transform:translateY(-2px);border-color:#c18aaa}
-.emoji{font-size:36px;display:block;margin-bottom:9px}
-.tile strong{display:block;font-size:15px}
-.tile small{display:block;color:#778094;margin-top:5px;font-size:12px}
-#signup{display:none;margin-top:22px;background:#fff;border:1px solid #e5dfe5;border-radius:18px;padding:20px;box-shadow:0 8px 24px #30203a0d}
-#signup h2{font-size:21px;margin:0 0 8px}
-#chosen{color:var(--rose);font-weight:700;margin:0 0 15px}
-label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
-input{width:100%;padding:13px;border:1px solid #d9d4dc;border-radius:10px;font-size:16px;background:#fff}
-.cta{display:block;width:100%;border:0;border-radius:30px;background:var(--ink);color:white;font-size:16px;font-weight:700;padding:15px;margin-top:17px;cursor:pointer}
-.note{text-align:center;color:#687286;font-size:12px;line-height:1.5;margin:14px 0 0}
-footer{text-align:center;margin-top:27px;font-size:12px;letter-spacing:.16em;color:#7b7180}
-@media(min-width:560px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tile{min-height:150px}}
+:root {
+  --red:#990d19;
+  --dark:#570610;
+  --gold:#e7bd65;
+  --light:#ffe9ac;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ color:#fffaf0;
+ background:radial-gradient(circle at top,#b32630,#570610 75%);
+ min-height:100vh;
+ overflow-x:hidden;
+}
+header{text-align:center;padding:25px 15px 10px}
+.logo{
+ font-size:30px;font-weight:900;letter-spacing:5px;
+ color:var(--gold);text-shadow:0 2px 15px #000;
+}
+.subtitle{font-size:11px;letter-spacing:4px;margin-top:5px}
+main{max-width:520px;margin:auto;padding:15px 20px 45px;text-align:center}
+h1{
+ font-size:clamp(29px,8vw,42px);line-height:1.15;
+ color:var(--light);margin:20px 0 12px;
+ text-shadow:0 3px 10px #350000;
+}
+.intro{font-size:16px;line-height:1.5;margin-bottom:20px}
+.hat-button{
+ border:2px solid var(--gold);
+ background:linear-gradient(145deg,#b91624,#660610);
+ border-radius:50%;width:205px;height:205px;margin:15px auto;
+ display:flex;justify-content:center;align-items:center;
+ cursor:pointer;box-shadow:0 0 35px #ffcf65;
+ animation:pulse 2s infinite;transition:transform .3s;
+}
+.hat-button:hover{transform:scale(1.08) rotate(-5deg)}
+.hat{font-size:115px;filter:drop-shadow(0 5px 8px #350000)}
+@keyframes pulse{
+ 0%,100%{box-shadow:0 0 15px #d9a441}
+ 50%{box-shadow:0 0 40px #ffe7a2}
+}
+.tap{color:var(--light);font-size:18px;font-weight:bold;animation:blink 1.5s infinite}
+@keyframes blink{50%{opacity:.5}}
+.gold-line{
+ height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+ margin:25px 0;
+}
+.hidden{display:none!important}
+.reveal{animation:appear .8s ease}
+@keyframes appear{
+ from{opacity:0;transform:translateY(25px) scale(.95)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+.gift{font-size:95px;margin:15px;animation:bounce 1.2s infinite alternate}
+@keyframes bounce{to{transform:translateY(-12px) rotate(5deg)}}
+.gold-title{color:var(--light);font-size:30px;margin-bottom:12px}
+.offer{
+ background:linear-gradient(145deg,#fff0c5,#e3b85e);
+ color:#640812;padding:23px 18px;border-radius:18px;
+ margin:20px 0;box-shadow:0 8px 25px #260000;
+}
+.offer h2{font-size:23px;margin-bottom:12px}
+.offer p{line-height:1.5}
+.btn{
+ display:block;width:100%;border:0;border-radius:30px;
+ padding:16px;background:linear-gradient(90deg,#f3d58c,#d4a442);
+ color:#570610;font-weight:900;font-size:16px;
+ text-decoration:none;cursor:pointer;margin:15px auto;
+ box-shadow:0 5px 15px #300000;transition:.25s;
+}
+.btn:hover{transform:translateY(-3px)}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.product{
+ background:rgba(255,255,255,.09);border:1px solid var(--gold);
+ border-radius:15px;padding:18px 10px;min-height:145px;
+}
+.emoji{font-size:43px;margin-bottom:10px}
+.product h3{color:var(--light);font-size:17px;margin-bottom:8px}
+.product p{font-size:12px;line-height:1.4}
+.more{grid-column:span 2}
+footer{
+ text-align:center;padding:25px 10px;
+ border-top:1px solid rgba(231,189,101,.4);
+ font-size:12px;color:#f6db9e;
+}
+footer strong{letter-spacing:3px;display:block;margin-bottom:8px}
+.snow{
+ position:fixed;top:-15px;color:white;
+ pointer-events:none;z-index:5;
+ animation:snowfall linear infinite;opacity:.8;
+}
+@keyframes snowfall{
+ to{transform:translateY(110vh) rotate(360deg)}
+}
+@media(max-width:360px){
+ .products{grid-template-columns:1fr}
+ .more{grid-column:auto}
+}
 </style>
 </head>
+
 <body>
-<main>
+
 <header>
-  <div class="mark">◇</div>
-  <div class="brand">VISIONARY</div>
-  <h1>REGALATE UN MOMENTO PARA VOS</h1>
-  <div class="sub">Tu piel también merece atención</div>
-  <p class="intro">Estamos preparando una experiencia especial de cuidado facial. Elegí el detalle que más te representa y descubrí cómo participar.</p>
+ <div class="logo">VISIONARY</div>
+ <div class="subtitle">UNA NAVIDAD ESPECIAL</div>
 </header>
-<div class="rule"></div>
-<p class="prompt">✨ ¿Qué te gustaría descubrir?</p>
-<section class="grid" aria-label="Elegí una experiencia">
-  <button class="tile" type="button" data-choice="Limpieza facial"><span class="emoji">🫧</span><strong>Limpieza</strong><small>Un nuevo comienzo</small></button>
-  <button class="tile" type="button" data-choice="Hidratación"><span class="emoji">💧</span><strong>Hidratación</strong><small>Piel fresca y luminosa</small></button>
-  <button class="tile" type="button" data-choice="Cuidado diario"><span class="emoji">🌸</span><strong>Cuidado diario</strong><small>Pequeños hábitos</small></button>
-  <button class="tile" type="button" data-choice="Experiencia de spa"><span class="emoji">🧖‍♀️</span><strong>Momento spa</strong><small>Un mimo para vos</small></button>
+
+<main>
+
+<section id="welcome" class="reveal">
+ <h1>¡LA MAGIA DE NAVIDAD<br>LLEGÓ PARA VOS!</h1>
+
+ <p class="intro">
+ Papá Noel tiene una sorpresa especial.
+ ¿Te animás a descubrirla?
+ </p>
+
+ <button class="hat-button" onclick="openGift()" aria-label="Descubrir sorpresa">
+  <span class="hat">🎅</span>
+ </button>
+
+ <p class="tap">👆 ¡TOCÁ EL GORRITO!</p>
+
+ <div class="gold-line"></div>
+ <p>Un pequeño gesto puede traer una gran sorpresa. 🎁</p>
 </section>
-<section id="signup">
-  <h2>¡Qué lindo que quieras participar!</h2>
-  <p id="chosen">Elegiste: Experiencia de spa</p>
-  <p class="intro" style="margin:0;text-align:left">Dejanos tu nombre y abriremos WhatsApp para completar tu inscripción.</p>
-  <form id="register">
-    <label for="name">Tu nombre</label>
-    <input id="name" name="name" autocomplete="name" required placeholder="Escribí tu nombre">
-    <label for="phone">Tu WhatsApp (opcional)</label>
-    <input id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="Tu número de contacto">
-    <button class="cta" type="submit">QUIERO PARTICIPAR</button>
-  </form>
-  <p class="note">La inscripción se envía directamente por WhatsApp a Cristian.</p>
+
+<section id="surprise" class="hidden">
+ <div class="gift">🎁</div>
+ <h2 class="gold-title">¡FELICITACIONES!</h2>
+ <p class="intro">¡Descubriste tu regalo de Navidad!</p>
+
+ <div class="offer">
+  <h2>✨ ¡TENÉS UN BENEFICIO ESPECIAL! ✨</h2>
+  <p>
+   Accedé a un <strong>DESCUENTO ESPECIAL</strong>
+   en productos OMNILIFE.
+  </p>
+  <p style="margin-top:12px">
+   Consultanos por las opciones y condiciones de tu beneficio navideño.
+  </p>
+ </div>
+
+ <button class="btn" onclick="showProducts()">
+  🎄 DESCUBRIR LOS PRODUCTOS
+ </button>
 </section>
-<div class="rule"></div>
-<p class="intro" style="text-align:center"><strong>Salón Comunitario Barrio Pichi Nahuel</strong><br>América y Pasaje de los Inmigrantes · Cipolletti<br><br>Fecha y horario: próximamente</p>
-<footer>TU MOMENTO · TU PIEL · TU MEJOR VERSIÓN</footer>
+
+<section id="catalog" class="hidden">
+ <h2 class="gold-title">TU NAVIDAD, TU BIENESTAR</h2>
+ <p class="intro">Conocé algunas de nuestras propuestas OMNILIFE.</p>
+
+ <div class="products">
+
+  <article class="product">
+   <div class="emoji">🌿</div>
+   <h3>FIBER PLUS</h3>
+   <p>Una propuesta de fibra para complementar tu alimentación diaria.</p>
+  </article>
+
+  <article class="product">
+   <div class="emoji">🍋</div>
+   <h3>TEATINO</h3>
+   <p>Una alternativa para disfrutar de una bebida saborizada.</p>
+  </article>
+
+  <article class="product more">
+   <div class="emoji">🎁</div>
+   <h3>¡HAY MUCHO MÁS!</h3>
+   <p>Consultá por otros productos OMNILIFE y descubrí nuestras propuestas.</p>
+  </article>
+
+ </div>
+
+ <div class="offer">
+  <h2>🎅 ¡NO TE QUEDES SIN TU BENEFICIO!</h2>
+  <p>Escribinos y conocé las condiciones del descuento especial VISIONARY.</p>
+ </div>
+
+ <a id="whatsapp" class="btn" href="#" target="_blank" rel="noopener">
+  💬 QUIERO MI DESCUENTO
+ </a>
+
+ <button class="btn" onclick="restart()">
+  ↻ VOLVER A VER MI SORPRESA
+ </button>
+</section>
+
 </main>
+
+<footer>
+ <strong>VISIONARY</strong>
+ OMNILIFE | BIENESTAR Y OPORTUNIDADES
+ <p style="margin-top:10px">✨ Que esta Navidad venga llena de sorpresas ✨</p>
+</footer>
+
 <script>
-let choice = "Experiencia de spa";
-document.querySelectorAll(".tile").forEach(btn => btn.addEventListener("click", () => {
-  choice = btn.dataset.choice;
-  document.getElementById("chosen").textContent = "Elegiste: " + choice;
-  document.getElementById("signup").style.display = "block";
-  document.getElementById("signup").scrollIntoView({behavior:"smooth",block:"center"});
-}));
-document.getElementById("register").addEventListener("submit", e => {
-  e.preventDefault();
-  const name = document.getElementById("name").value.trim();
-  const phone = document.getElementById("phone").value.trim();
-  const msg = `Hola Cristian, quiero participar del taller de rutina facial VISIONARY.%0A%0ANombre: ${encodeURIComponent(name)}%0AWhatsApp: ${encodeURIComponent(phone || "No indicado")}%0AMe interesa: ${encodeURIComponent(choice)}`;
-  window.location.href = "https://wa.me/5492995053620?text=" + msg;
-});
+
+// WHATSAPP VISIONARY
+
+const TELEFONO = "542995053620";
+
+const MENSAJE =
+"Hola, vi la sorpresa navideña de VISIONARY y quiero conocer el descuento especial en productos OMNILIFE.";
+
+function openGift(){
+ document.getElementById("welcome").classList.add("hidden");
+ const s=document.getElementById("surprise");
+ s.classList.remove("hidden");
+ s.classList.add("reveal");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showProducts(){
+ document.getElementById("surprise").classList.add("hidden");
+ const c=document.getElementById("catalog");
+ c.classList.remove("hidden");
+ c.classList.add("reveal");
+
+ document.getElementById("whatsapp").href=
+ "https://wa.me/"+TELEFONO+"?text="+encodeURIComponent(MENSAJE);
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function restart(){
+ document.getElementById("catalog").classList.add("hidden");
+ document.getElementById("surprise").classList.add("hidden");
+ document.getElementById("welcome").classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// NIEVE NAVIDEÑA
+
+for(let i=0;i<24;i++){
+ const snow=document.createElement("div");
+ snow.className="snow";
+ snow.textContent="❄";
+ snow.style.left=Math.random()*100+"vw";
+ snow.style.fontSize=(10+Math.random()*15)+"px";
+ snow.style.animationDuration=(5+Math.random()*9)+"s";
+ snow.style.animationDelay=(Math.random()*8)+"s";
+ document.body.appendChild(snow);
+}
+
 </script>
 </body>
 </html>
